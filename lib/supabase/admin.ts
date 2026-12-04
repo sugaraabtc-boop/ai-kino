@@ -1,10 +1,10 @@
 // АНХААР: Энэ файлыг зөвхөн сервер талын кодоос (route handler, server component) import хийнэ.
 // Service role key нь RLS-ийг алгасдаг тул browser руу хэзээ ч гарах ёсгүй.
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-let admin: ReturnType<typeof createClient> | null = null;
+let admin: SupabaseClient | null = null;
 
-export function createAdminClient() {
+export function createAdminClient(): SupabaseClient {
   if (typeof window !== "undefined") {
     throw new Error("createAdminClient() зөвхөн сервер дээр ажиллана");
   }
